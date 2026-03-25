@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Number Formatter</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 310px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13px;
+      background: #12122a;
+      color: #e8e8f0;
+      padding: 16px;
+    }
+
+    h1 {
+      font-size: 15px;
+      font-weight: 600;
+      color: #b8a0ff;
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #7777aa;
+      margin-bottom: 5px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      background: #0a0a1f;
+      border: 1px solid #2a2a55;
+      border-radius: 7px;
+      color: #e8e8f0;
+      padding: 7px 10px;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    input[type="text"]::placeholder { color: #444466; }
+    input[type="text"]:focus { border-color: #6a5acd; }
+
+    button {
+      background: #6a5acd;
+      border: none;
+      border-radius: 7px;
+      color: #fff;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 13px;
+      transition: background 0.15s;
+    }
+    button:hover  { background: #7b6ee0; }
+    button:active { background: #5848b8; }
+
+    /* Result card */
+    #result {
+      background: #0a0a1f;
+      border: 1px solid #1e1e44;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+      line-height: 1.7;
+      min-height: 42px;
+    }
+    #result.placeholder { color: #444466; font-style: italic; }
+    #result.error       { color: #f07070; }
+
+    .result-primary {
+      font-size: 15px;
+      font-weight: 700;
+      color: #b8a0ff;
+      margin-bottom: 4px;
+    }
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      color: #8888bb;
+      font-size: 12px;
+    }
+    .result-row .val { color: #aacfff; font-variant-numeric: tabular-nums; }
+
+    hr {
+      border: none;
+      border-top: 1px solid #1e1e44;
+      margin: 13px 0;
+    }
+
+    /* Reference table */
+    .ref-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #7777aa;
+      margin-bottom: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    td {
+      padding: 3px 0;
+      color: #8888bb;
+    }
+    td:last-child {
+      text-align: right;
+      color: #aacfff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    footer {
+      margin-top: 13px;
+      font-size: 10px;
+      color: #333355;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h1># Number Formatter</h1>
+
+  <label for="numInput">Enter a number</label>
+  <div class="input-row">
+    <input id="numInput" type="text" placeholder="e.g. 1500000 or 1,500,000" />
+    <button id="convertBtn">Format</button>
+  </div>
+
+  <div id="result" class="placeholder">Result will appear here…</div>
+
+  <hr>
+
+  <p class="ref-title">Notation reference</p>
+  <table>
+    <tr><td>Thousand</td>    <td>1,000</td>                    <td>1K</td></tr>
+    <tr><td>Million</td>     <td>1,000,000</td>                <td>1M</td></tr>
+    <tr><td>Billion</td>     <td>1,000,000,000</td>            <td>1B</td></tr>
+    <tr><td>Trillion</td>    <td>1,000,000,000,000</td>        <td>1T</td></tr>
+    <tr><td>Peta (Quadrillion)</td> <td>1,000,000,000,000,000</td> <td>1P</td></tr>
+  </table>
+
+  <footer>Select a number on any page → right-click → Format Number</footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
